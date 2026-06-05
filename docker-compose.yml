@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  voice-agent:
+    build: .
+    image: ambitio-voice-agent:latest
+    container_name: ambitio-voice-agent
+    restart: always
+    environment:
+      - PORT=8000
+      - LOG_LEVEL=INFO
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=ambitio_voice
+      - POSTGRES_USER=ambitio_admin
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change-me}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      # Add API keys during runtime deployment
+      - DEEPGRAM_API_KEY=${DEEPGRAM_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OMNI_TTS_API_KEY=${OMNI_TTS_API_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: ambitio-postgres
+    restart: always
+    environment:
+      - POSTGRES_DB=ambitio_voice
+      - POSTGRES_USER=ambitio_admin
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change-me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: ambitio-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

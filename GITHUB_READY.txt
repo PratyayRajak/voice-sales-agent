@@ -1,0 +1,25 @@
+PROJECT IS READY TO PUSH TO GITHUB
+==================================
+
+Current status:
+- Git repository is initialized.
+- Runtime entrypoint exists: main.py
+- HTTP API mode works: python main.py --http --host 127.0.0.1 --port 8000
+- Test suite passes: 202 tests.
+- GitHub Actions workflow runs tests and an HTTP smoke check.
+- Secrets and local credentials are ignored by .gitignore.
+- Docker Compose uses POSTGRES_PASSWORD from the environment with a development fallback.
+
+Before pushing:
+1. Create an empty GitHub repository named ambitio-voice-sales-agent.
+2. Replace YOUR_USERNAME in README links if you want personalized links.
+3. Add the remote:
+
+   git remote add origin https://github.com/YOUR_USERNAME/ambitio-voice-sales-agent.git
+
+4. Push:
+
+   git branch -M main
+   git push -u origin main
+
+Do not commit a real .env file, API key, OAuth token, or Google credentials JSON.

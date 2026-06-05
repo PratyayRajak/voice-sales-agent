@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        env:
+          MOCK_DEEPGRAM: "true"
+          MOCK_GEMINI: "true"
+          MOCK_OMNI_TTS: "true"
+          CALENDAR_SIMULATOR: "true"
+          CRM_SIMULATOR: "true"
+        run: python -m pytest -q
+
+      - name: Smoke test HTTP entrypoint
+        env:
+          MOCK_GEMINI: "true"
+          CALENDAR_SIMULATOR: "true"
+          CRM_SIMULATOR: "true"
+        run: |
+          python main.py --http --host 127.0.0.1 --port 8765 &
+          SERVER_PID=$!
+          sleep 5
+          curl --fail http://127.0.0.1:8765/health
+          kill $SERVER_PID
