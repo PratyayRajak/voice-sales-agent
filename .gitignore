@@ -247,14 +247,14 @@ audio_samples/
 recordings/
 
 # Data files
-data/
+/data/
 *.csv
 *.json.bak
 *.pkl
 *.pickle
 
 # Model files
-models/
+/models/
 *.h5
 *.pt
 *.pth
